@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TMFAR</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.css"
+    integrity="sha512-UTNP5BXLIptsaj5WdKFrkFov94lDx+eBvbKyoe1YAfjeRPC+gT5kyZ10kOHCfNZqEui1sxmqvodNUx3KbuYI/A=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css"
+    integrity="sha512-sMXtMNL1zRzolHYKEujM2AqCLUR9F2C4/05cdbxjjLSRvMQIciEPCQZo++nk7go3BtSuK9kfa/s+a4f4i5pLkw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://code.jquery.com/jquery-1.12.4.min.js"
+    integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ=" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+
+  <header>
+    <div class="content flex_space">
+      <div class="logo">
+        <img src="logo.png" alt="">
+      </div>
+      <div class="navlinks">
+        <ul id="menulist">
+          <li><a href="#home">home</a> </li>
+          <li><a href="#about">about</a> </li>
+          <li><a href="#staff">staffs</a> </li>
+          <li><a href="#gallery">gallery</a> </li>
+          <li><a href="#contact">contact</a> </li>
+          <li><a href="#services">Services</a> </li>
+          <button class="primary-btn" onclick="bookNow()">BOOK NOW</button>
+        </ul>
+       
+        <span class="fa fa-bars" onclick="menutoggle()"></span>
+      </div>
+    </div>
+  </header>
+
+
+  <script>
+    var menulist = document.getElementById('menulist');
+    menulist.style.maxHeight = "0px";
+
+    function menutoggle() {
+      if (menulist.style.maxHeight == "0px") {
+        menulist.style.maxHeight = "100vh";
+      } else {
+        menulist.style.maxHeight = "0px";
+      }
+    }
+  </script>
+
+
+
+  <section class="home">
+    <div class="content">
+      <div class="slide">
+        <img src="banner-1.jpg" class="slide-image" onmouseover="startSlide()">
+        <div class="text">
+          <h1>"Experience the best of life, "</h1>
+          <h1>" luxury comfort that everyone deserves"</h1>
+          <p>The Hidden Gem of San Luis Batangas.</p>
+          <div class="flex">
+          </div>
+        </div>
+      </div>
+    </div>
+   
+
+
+
+    <div class="image_item">
+      <img src="banner-1.jpg" alt="" class="slide active" onclick="changeImage('banner-1.jpg')"
+        onmouseover="changeImage('banner-1.jpg')">
+      <img src="banner-2.jpg" alt="" class="slide" onclick="changeImage('banner-2.jpg')"
+        onmouseover="changeImage('banner-2.jpg')">
+      <img src="banner-3.jpg" alt="" class="slide" onclick="changeImage('banner-3.jpg')"
+        onmouseover="changeImage('banner-3.jpg')">
+    </div>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"
+    integrity="sha512-bPs7Ae6pVvhOSiIcyUClR7/q2OAsRiovw4vAkX+zJbw3ShAeeqezq50RIIcIURq7Oa20rW2n2q+fyXBNcU9lrw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.js"
+    integrity="sha512-gY25nC63ddE0LcLPhxUJGFxa2GoIyA5FLym4UJqHDEMHjp8RET6Zn/SHo1sltt3WuVtqfyxECP38/daUc/WVEA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    $('.owl-carousel').owlCarousel({
+      loop: true,
+      margin: 0,
+      nav: true,
+      dots: false,
+      navText: ["<i class = 'fa fa-chevron-left'></i>", "<i class = 'fa fa-chevron-right'></i>"],
+      responsive: {
+        0: {
+          items: 1
+        },
+        768: {
+          items: 1
+        },
+        1000: {
+          items: 1
+        }
+      }
+    })
+    var intervalId;
+
+    function startSlide() {
+      intervalId = setInterval(function () {
+        var activeImage = document.querySelector('.slide.active');
+        var nextImage = activeImage.nextElementSibling;
+        if (!nextImage) {
+          nextImage = document.querySelector('.slide:first-child');
+        }
+        changeImage(nextImage.src);
+      }, 4000);
+    }
+
+    function stopSlide() {
+      clearInterval(intervalId);
+    }
+
+    function changeImage(imageSrc) {
+      var slideImages = document.querySelectorAll('.slide-image');
+      slideImages.forEach(function (image) {
+        image.src = imageSrc;
+      });
+    }
+  </script>
+  <section class="about top" id="about">
+    <div class="container flex">
+      <div class="left">
+        <div class="heading">
+          <h1>MABUHAY!</h1>
+          <h2>The Malibiran Farm and Resort</h2>
+        </div>
+        <p>The Malibiran Farm and Resort is a hidden gem located in San Luis, Batangas. It's a perfect place to escape
+          the hustle and bustle of city life and experience a relaxing getaway amidst nature. It boasts of luxurious
+          accommodations, with villas designed for couples and families. They also have a cafe named Cafe Stefania which
+          has an aesthetic counter that feels luxurious . Guests can enjoy biking, swimming, playing basketball, and
+          other outdoor activities.</p>
+        <form action="read more.html">
+          <button class="primary-btn">READ MORE</button>
+        </form>
+      </div>
+      <div class="right">
+        <img src="resort.jpg" alt="">
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <section class="rooms">
+    <div class="heading">
+      <h1>EXPLORE</h1>
+      <h2>Our Villas</h2>
+      <p>"The villas at Malibiran Farm and Resort provide a peaceful escape surrounded by nature, ideal for relaxation and making unforgettable memories."</p>
+    </div>
+  
+    <div class="owl-carousel owl-theme owl-carousel1">
+      <!-- Room 1: Couple Villa -->
+      <div class="items" id="room1">
+        <div class="image">
+          <img src="kopol.jpg" alt="Couple Villa">
+        </div>
+        <div class="text">
+          <h2>Couple Villa</h2>
+          <div class="rate flex">
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+          </div>
+          <p>ACACIA/GMELINA</p>
+          <button class="primary-btn details-btn"
+                  data-room="room1"
+                  data-title="Couple Villa"
+                  data-description="For 2-3 pax."
+                  data-price="5,999 PHP"
+                  data-amenities='["Free WiFi", "Air Conditioning", "Mini Refrigerator", "Flat Screen TV", "Pool Access", "Free Breakfast", "One Queen size bed", "Free towels and Hand Towels"]'
+                  data-images='["kopol.jpg", "banner-2.jpg", "kopolcr.jpg", "kroom1.jpg"]'>Details</button>
+        </div>
+      </div>
+  
+      <!-- Room 2: Group Villa -->
+      <div class="items" id="room2">
+        <div class="image">
+          <img src="group.jpg" alt="Group Villa">
+        </div>
+        <div class="text">
+          <h2>Group Villa</h2>
+          <div class="rate flex">
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+          </div>
+          <p>Mahogany</p>
+          <button class="primary-btn details-btn"
+                  data-room="room2"
+                  data-title="Group Villa"
+                  data-description="For 4-6 pax."
+                  data-price="9,999 PHP"
+                  data-amenities='["Free WiFi", "Air Conditioning", "Mini Refrigerator", "Flat Screen TV", "Pool Access", "Free Breakfast", "One Queen size bed", "Free towels and Hand Towels"]'
+                  data-images='["groom.jpg", "gcr.jpg", "groom2.jpg", "gout.jpg"]'>Details</button>
+        </div>
+      </div>
+  
+      <!-- Room 3: Family Villa -->
+      <div class="items" id="room3">
+        <div class="image">
+          <img src="family.jpg" alt="Family Villa">
+        </div>
+        <div class="text">
+          <h2>Family Villa</h2>
+          <div class="rate flex">
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+          </div>
+          <p>Molave/Narra</p>
+          <button class="primary-btn details-btn"
+                  data-room="room3"
+                  data-title="Family Villa"
+                  data-description="For 8-10 pax."
+                  data-price="15,999 PHP"
+                  data-amenities='["Free WiFi", "Air Conditioning", "Refrigerator", "Flat Screen TV", "Pool Access", "Free Breakfast", "One Queen size bed", "Free towels and Hand Towels", "Oven Toaster", "Electric Kettle"]'
+                  data-images='["fmroom.jpg", "froom.jpg", "fstair.jpg", "foutside.jpg"]'>Details</button>
+        </div>
+      </div>
+  
+      <!-- Room 4: Pavillion -->
+      <div class="items" id="room4">
+        <div class="image">
+          <img src="pavilion.jpg" alt="Pavilion">
+        </div>
+        <div class="text">
+          <h2>Pavilion</h2>
+          <div class="rate flex">
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+            <i class="fa fa-star"></i>
+          </div>
+          <p>Event/Occasions</p>
+          <button class="primary-btn details-btn"
+                  data-room="room4"
+                  data-title="Pavilion"
+                  data-description="For 50-120 pax."
+                  data-price="35,000 PHP"
+                  data-amenities='["Free WiFi", "Air Conditioning", "Pool Access"]'
+                  data-images='["pavilion.jpg", "pin.jpg", "pin1.jpg"]'>Details</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Modal Structure -->
+  <div id="roomModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <div class="modal-body">
+        <div class="modal-image-container">
+          <div class="modal-image-slider" id="modalImageSlider">
+            <!-- Images will be added dynamically -->
+          </div>
+          <div class="modal-carousel-arrows">
+            <span class="modal-prev" onclick="changeModalImage(-1)">&#10094;</span>
+            <span class="modal-next" onclick="changeModalImage(1)">&#10095;</span>
+          </div>
+        </div>
+        <div class="modal-details">
+          <h2 id="modalTitle"></h2>
+          <p id="modalDescription"></p>
+          <h3>Price: <span id="modalPrice"></span></h3>
+          <ul id="modalAmenities"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+  
+  
+  
+
+  
+<!-- Include necessary CSS files for Owl Carousel -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/owl-carousel/1.3.3/owl.carousel.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/owl-carousel/1.3.3/owl.theme.default.min.css">
+
+<section class="gallery" id="gallery">
+  <div class="container top">
+    <div class="heading">
+      <h1>SEE</h1>
+      <h2>Our Gallery</h2>
+      <p>"Experience Nature's Canvas: Discover Malibiran's Beauty in Every Frame."</p>
+    </div>
+  </div>
+
+  <div class="content mtop">
+    <div class="owl-carousel owl-theme">
+      <!-- Gallery Item 1 -->
+      <div class="items">
+        <div class="img">
+          <img src="gallery-1.jpg" alt="Pool">
+        </div>
+        <div class="overlay">
+          <span class="fa fa-plus"></span>
+          <h3>POOL</h3>
+        </div>
+      </div>
+
+      <!-- Gallery Item 2 -->
+      <div class="items">
+        <div class="img">
+          <img src="gallery-2.jpg" alt="View from Molave Terrace">
+        </div>
+        <div class="overlay">
+          <span class="fa fa-plus"></span>
+          <h3>VIEW FROM MOLAVE TERRACE</h3>
+        </div>
+      </div>
+
+      <!-- Gallery Item 3 -->
+      <div class="items">
+        <div class="img">
+          <img src="gallery-3.jpg" alt="Narra's View at Night">
+        </div>
+        <div class="overlay">
+          <span class="fa fa-plus"></span>
+          <h3>NARRA'S VIEW AT NIGHT</h3>
+        </div>
+      </div>
+
+      <!-- Gallery Item 4 -->
+      <div class="items">
+        <div class="img">
+          <img src="gallery-4.jpg" alt="Villas View from Molave">
+        </div>
+        <div class="overlay">
+          <span class="fa fa-plus"></span>
+          <h3>VILLAS VIEW FROM MOLAVE</h3>
+        </div>
+      </div>
+
+      <!-- Gallery Item 5 -->
+      <div class="items">
+        <div class="img">
+          <img src="gallery-5.jpg" alt="Peaceful">
+        </div>
+        <div class="overlay">
+          <span class="fa fa-plus"></span>
+          <h3>PEACEFUL</h3>
+        </div>
+      </div>
+
+      <!-- Gallery Item 6 -->
+      <div class="items">
+        <div class="img">
+          <img src="gallery-6.jpg" alt="Fountain">
+        </div>
+        <div class="overlay">
+          <span class="fa fa-plus"></span>
+          <h3>FOUNTAIN</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<script>
+  $(document).ready(function() {
+    $('.owl-carousel').owlCarousel({
+      loop: true,
+      margin: 10,
+      nav: true,
+      dots: false,
+      autoplay: true,
+      autoplayTimeout: 3000,  // Adjusted to make the transition smoother
+      autoplayHoverPause: true,
+      navText: [
+        "<i class='fa fa-chevron-left'></i>",
+        "<i class='fa fa-chevron-right'></i>"
+      ],
+      responsive: {
+        0: {
+          items: 1
+        },
+        768: {
+          items: 2  // Adjusted to 2 for better responsiveness
+        },
+        1000: {
+          items: 4  // Adjusted to 4 for better desktop layout
+        }
+      }
+    });
+  });
+</script>
+
+
+
+  <section class="services top" id="Services">
+    <div class="container">
+      <div class="heading">
+        <h1>SERVICES</h1>
+        <h2>Our Services</h2>
+        <p>"Discover unparalleled serenity and luxury at Malibiran Farm and Resort, where our dedicated team ensures
+          every moment is infused with warmth and hospitality, creating unforgettable experiences amidst nature's
+          embrace."
+
+      </div>
+
+
+      <div class="content flex_space">
+        <div class="left grid2">
+          <div class="box">
+            <div class="text">
+              <h3>TEAMBUILDINGS</h3>
+            </div>
+          </div>
+          <div class="box">
+            <div class="text">
+              <h3>Day/Night Tour</h3>
+            </div>
+          </div>
+          <div class="box">
+            <div class="text">
+              <h3>Occasion</h3>
+            </div>
+          </div>
+          <div class="box">
+            <div class="text">
+              <h3>WEDDINGS</h3>
+            </div>
+          </div>
+        </div>
+        <div class="right">
+          <img src="service.jpg" alt="">
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <section class="news top rooms" id="staff">
+    <div class="container">
+      <div class="heading">
+        <h1>STAFFS</h1>
+        <h2>STAFFS</h2>
+      </div>
+  
+      <div class="content flex">
+        <div class="left grid2">
+          <div class="items">
+            <div class="image">
+              <img src="doc1.jpg" alt="">
+            </div>
+            <div class="text">
+              <h2> RESORT OWNER </h2>
+              <div class="admin flex"></div>
+              <b><p>Jun Malibiran</p></b>
+            </div>
+          </div>
+          <div class="items">
+            <div class="image">
+              <img src="smark.jpg" alt="">
+            </div>
+            <div class="text">
+              <h2>GENERAL MANAGER</h2>
+              <div class="admin flex"></div>
+              <b><p>Mark Gadon</p></b>
+            </div>
+          </div>
+        </div>
+  
+        <div class="right">
+          <!-- Right content (additional staff members hidden initially) -->
+          <div class="box flex">
+            <div class="img">
+              <img src="jayson.jpg" alt="">
+            </div>
+            <div class="stext">
+              <h2>Jayson Marasigan</h2>
+              <p>Head Operations</p>
+            </div>
+          </div>
+          <div class="box flex">
+            <div class="img">
+              <img src="mdes.jpg" alt="">
+            </div>
+            <div class="stext">
+              <h2>Diseree De Leon</h2>
+              <p>Event Organizer Officer</p>
+            </div>
+          </div>
+          <div class="box flex">
+            <div class="img">
+              <img src="kivan.jpg" alt="">
+            </div>
+            <div class="stext">
+              <h2>Ivan Arandia</h2>
+              <p>Event Officer</p>
+            </div>
+          </div>
+          <div class="box flex">
+            <div class="img">
+              <img src="reg.jpg" alt="">
+            </div>
+            <div class="stext">
+              <h2>Regine Rys Magnaye</h2>
+              <p>Receptionist</p>
+            </div>
+          </div>
+          <div class="box flex hidden">
+            <div class="img">
+              <img src="ayan.jpg" alt="">
+            </div>
+            <div class="stext">
+              <h2>Ahyanah Faye Banaag</h2>
+              <p>Receptionist</p>
+            </div>
+          </div>
+          <div class="box flex hidden">
+            <div class="img">
+              <img src="melvs.jpg" alt="">
+            </div>
+            <div class="stext">
+              <h2>Melvin Gamo</h2>
+              <p>Housekeeping Head</p>
+            </div>
+          </div>
+          <div class="box flex hidden">
+            <div class="img">
+              <img src="cams.jpeg" alt="">
+            </div>
+            <div class="stext">
+              <h2>Camille Plata</h2>
+              <p>Housekeeping</p>
+            </div>
+          </div>
+          <div class="box flex hidden">
+            <div class="img">
+              <img src="jean.jpg" alt="">
+            </div>
+            <div class="stext">
+              <h2>Jeanlyn Cuerdo</h2>
+              <p>Housekeeping</p>
+            </div>
+          </div> 
+          <div class="box flex hidden">
+            <div class="img">
+              <img src="haids.jpg" alt="">
+            </div>
+            <div class="stext">
+              <h2>Haidee Mirano</h2>
+              <p>PR</p>
+            </div>
+          </div>
+          <div class="box flex hidden">
+            <div class="img">
+              <img src="ka.jpg" alt="">
+            </div>
+            <div class="stext">
+              <h2>Aljhon De Villa</h2>
+              <p>Pool Maintenance</p>
+            </div>
+          </div>
+          <div class="box flex hidden">
+            <div class="img">
+              <img src="mponing.jpg" alt="">
+            </div>
+            <div class="stext">
+              <h2>Lino Ilagan</h2>
+              <p>Gardener</p>
+            </div>
+          </div>
+          <!-- More hidden staff members can be added here -->
+          <button id="seeMoreBtn" class="primary-btn">SEE MORE</button>
+          <button id="showLessBtn" class="primary-btn hidden">SHOW LESS</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+
+  
+
+
+  <footer>
+    <div class="container grid" id="contact">
+      <!-- Contact Info Section -->
+      <div class="box">
+        <!-- Ensure the logo path is correct -->
+        <img src="logo.png" alt="Malibiran Farm and Resort Logo">
+        <p>At Malibiran Farm and Resort, we believe in providing exceptional service and ensuring that your experience
+          with us is unforgettable. Whether you have questions, want to make a reservation, or simply need assistance,
+          our dedicated team is here to assist you every step of the way.</p>
+  
+        <div class="icon">
+          <!-- Social Media Icons -->
+          <a href="https://facebook.com" target="_blank"><i class="fa fa-facebook-f"></i></a>
+          <a href="https://instagram.com" target="_blank"><i class="fa fa-instagram"></i></a>
+          <a href="https://youtube.com" target="_blank"><i class="fa fa-youtube"></i></a>
+        </div>
+      </div>
+  
+      <!-- Quick Links Section -->
+      <div class="box">
+        <h2>Links</h2>
+        <ul>
+          <li><a href="#history">History</a></li>
+          <li><a href="#about-us">About Us</a></li>
+          <li><a href="#contact-us">Contact Us</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#bookings">Bookings</a></li>
+        </ul>
+      </div>
+  
+      <!-- Contact Details Section -->
+      <div class="box">
+        <h2>Contact Us</h2>
+        <p>Stay connected with us on social media for the latest updates, promotions, and exclusive offers.</p>
+        <i class="fa fa-location-dot"></i>
+        <label>San Isidro, San Luis, Batangas 4210.</label><br>
+        <i class="fa fa-phone"></i>
+        <label>+639178871218</label><br>
+        <i class="fa fa-envelope"></i>
+        <label>malibiran@gmail.com</label><br><br>
+      </div>
+    </div>
+  </footer>
+  
+  <script src="script.js"></script>
+  <script src="services.js"></script>
+
+
+  <script src="https://kit.fontawesome.com/032d11eac3.js" crossorigin="anonymous"></script>
+</body>
+
+</html>

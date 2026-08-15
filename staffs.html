@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TMFAR</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.css" integrity="sha512-UTNP5BXLIptsaj5WdKFrkFov94lDx+eBvbKyoe1YAfjeRPC+gT5kyZ10kOHCfNZqEui1sxmqvodNUx3KbuYI/A==" crossorigin="anonymous"
+    referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" integrity="sha512-sMXtMNL1zRzolHYKEujM2AqCLUR9F2C4/05cdbxjjLSRvMQIciEPCQZo++nk7go3BtSuK9kfa/s+a4f4i5pLkw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://code.jquery.com/jquery-1.12.4.min.js" integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ=" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+
+  <header>
+    <div class="content flex_space">
+      <div class="logo">
+        <img src="logo.png" alt="">
+      </div>
+      <div class="navlinks">
+        <ul id="menulist">
+          <li><a href="index.html">home</a> </li>
+          <li><a href="about.html">about</a> </li>
+          <li><a href="staffs.html">staffs</a> </li>
+          <li><a href="gallery.html">gallery</a> </li>
+          <li><a href="contact.html">contact</a> </li>
+          <li><a href="login.html">Login</a> </li>
+          <li> <button class="primary-btn">BOOK NOW</button> </li>
+        </ul>
+        <span class="fa fa-bars" onclick="menutoggle()"></span>
+      </div>
+    </div>
+  </header>
+
+
+  <script>
+    var menulist = document.getElementById('menulist');
+    menulist.style.maxHeight = "0px";
+
+    function menutoggle() {
+      if (menulist.style.maxHeight == "0px") {
+        menulist.style.maxHeight = "100vh";
+      } else {
+        menulist.style.maxHeight = "0px";
+      }
+    }
+  </script>
+
+
+<section class="home">
+  <div class="content">
+      <div class="slide">
+          <img src="banner-1.jpg" class="slide-image" onmouseover="startSlide()">
+          <div class="text">
+              <h1>"Experience the best of life, "</h1>
+                <h1>" luxury comfort that everyone deserves"</h1>
+              <p>The Hidden Gem of San Luis Batangas.</p>
+              <div class="flex">
+                  <form action="about us.html">
+                      <button class="secondary-btn">ABOUT US</button>
+                  </form>
+              </div>
+          </div>
+      </div>
+  </div>
+  <div class="image_item">
+      <img src="banner-1.jpg" alt="" class="slide active" onclick="changeImage('banner-1.jpg')" onmouseover="changeImage('banner-1.jpg')">
+      <img src="banner-2.jpg" alt="" class="slide" onclick="changeImage('banner-2.jpg')" onmouseover="changeImage('banner-2.jpg')">
+      <img src="banner-3.jpg" alt="" class="slide" onclick="changeImage('banner-3.jpg')" onmouseover="changeImage('banner-3.jpg')">
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js" integrity="sha512-bPs7Ae6pVvhOSiIcyUClR7/q2OAsRiovw4vAkX+zJbw3ShAeeqezq50RIIcIURq7Oa20rW2n2q+fyXBNcU9lrw==" crossorigin="anonymous"
+  referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.js" integrity="sha512-gY25nC63ddE0LcLPhxUJGFxa2GoIyA5FLym4UJqHDEMHjp8RET6Zn/SHo1sltt3WuVtqfyxECP38/daUc/WVEA==" crossorigin="anonymous"
+  referrerpolicy="no-referrer"></script>
+<script>
+  $('.owl-carousel').owlCarousel({
+    loop: true,
+    margin: 0,
+    nav: true,
+    dots: false,
+    navText: ["<i class = 'fa fa-chevron-left'></i>", "<i class = 'fa fa-chevron-right'></i>"],
+    responsive: {
+      0: {
+        items: 1
+      },
+      768: {
+        items: 1
+      },
+      1000: {
+        items: 1
+      }
+    }
+  })
+  var intervalId;
+
+function startSlide() {
+    intervalId = setInterval(function() {
+        // Get the currently active image
+        var activeImage = document.querySelector('.slide.active');
+        // Get the next image
+        var nextImage = activeImage.nextElementSibling;
+        // If there is no next image, loop back to the first one
+        if (!nextImage) {
+            nextImage = document.querySelector('.slide:first-child');
+        }
+        // Call the changeImage function with the src of the next image
+        changeImage(nextImage.src);
+    }, 4000); // Change image every 4 seconds (adjust as needed)
+}
+
+function stopSlide() {
+    clearInterval(intervalId);
+}
+
+function changeImage(imageSrc) {
+    var slideImages = document.querySelectorAll('.slide-image');
+    slideImages.forEach(function(image) {
+        image.src = imageSrc;
+    });
+}
+</script>
+ 
+  <script>
+    $('.owl-carousel1').owlCarousel({
+      loop: true,
+      margin: 40,
+      nav: true,
+      dots: false,
+      navText: ["<i class = 'fa fa-chevron-left'></i>", "<i class = 'fa fa-chevron-right'></i>"],
+      responsive: {
+        0: {
+          items: 1
+        },
+        768: {
+          items: 2,
+          margin: 10,
+        },
+        1000: {
+          items: 3
+        }
+      }
+    })
+  </script>
+
+
+
+
+  <script>
+    $('.owl-carousel1').owlCarousel({
+      loop: true,
+      margin: 0,
+      nav: true,
+      dots: false,
+      autoplay: true,
+      autoplayTimeout: 1000,
+      autoplayHoverPause: true,
+      navText: ["<i class = 'fa fa-chevron-left'></i>", "<i class = 'fa fa-chevron-right'></i>"],
+      responsive: {
+        0: {
+          items: 1
+        },
+        768: {
+          items: 4,
+        },
+        1000: {
+          items: 6
+        }
+      }
+    })
+  </script>
+
+
+  
+
+
+
+
+<section class="news top rooms" id="staff">
+  <div class="container">
+    <div class="heading">
+      <h1>STAFFS</h1>
+      <h2>STAFFS</h2>
+    </div>
+
+    <div class="content flex">
+      <div class="left grid2">
+        <!-- Left content (staff members shown initially) -->
+        <div class="items">
+          <div class="image">
+            <img src="doc1.jpg" alt="">
+          </div>
+          <div class="text">
+            <h2> RESORT </h2>
+            <h2> OWNER</h2>
+            <div class="admin flex"></div>
+            <b><p>Jun Malibiran</p></b>
+          </div>
+        </div>
+        <div class="items">
+          <div class="image">
+            <img src="smark.jpg" alt="">
+          </div>
+          <div class="text">
+            <h2>GENERAL MANAGER</h2>
+            <div class="admin flex"></div>
+            <b><p>Mark Gadon</p></b>
+          </div>
+        </div>
+      </div>
+
+      <div class="right">
+        <!-- Right content (additional staff members hidden initially) -->
+        <div class="box flex">
+          <div class="img">
+            <img src="jayson.jpg" alt="">
+          </div>
+          <div class="stext">
+            <h2>Jayson Marasigan</h2>
+            <p>Head Operations</p>
+          </div>
+        </div>
+        <div class="box flex">
+          <div class="img">
+            <img src="mdes.jpg" alt="">
+          </div>
+          <div class="stext">
+            <h2>Diseree De Leon</h2>
+            <p>Event Organizer Officer</p>
+          </div>
+        </div>
+        <div class="box flex">
+          <div class="img">
+            <img src="kivan.jpg" alt="">
+          </div>
+          <div class="stext">
+            <h2>Ivan Arandia</h2>
+            <p>Event Officer</p>
+          </div>
+        </div>
+        <div class="box flex">
+          <div class="img">
+            <img src="reg.jpg" alt="">
+          </div>
+          <div class="stext">
+            <h2>Regine Rys Magnaye</h2>
+            <p>Receptionist</p>
+          </div>
+        </div>
+        <div class="box flex hidden">
+          <div class="img">
+            <img src="ayan.jpg" alt="">
+          </div>
+          <div class="stext">
+            <h2>Ahyanah Faye Banaag</h2>
+            <p>Receptionist</p>
+          </div>
+        </div>
+        <div class="box flex hidden">
+          <div class="img">
+            <img src="melvs.jpg" alt="">
+          </div>
+          <div class="stext">
+            <h2>Melvin Gamo</h2>
+            <p>Housekeeping Head</p>
+          </div>
+        </div>
+        <div class="box flex hidden">
+          <div class="img">
+            <img src="cams.jpeg" alt="">
+          </div>
+          <div class="stext">
+            <h2>Camille Plata</h2>
+            <p>Housekeeping</p>
+          </div>
+        </div>
+        <div class="box flex hidden">
+          <div class="img">
+            <img src="jean.jpg" alt="">
+          </div>
+          <div class="stext">
+            <h2>Jeanlyn Cuerdo</h2>
+            <p>Housekeeping</p>
+          </div>
+        </div> 
+        <div class="box flex hidden">
+          <div class="img">
+            <img src="haids.jpg" alt="">
+          </div>
+          <div class="stext">
+            <h2>Haidee Mirano</h2>
+            <p>PR</p>
+          </div>
+        </div>
+        <div class="box flex hidden">
+          <div class="img">
+            <img src="ka.jpg" alt="">
+          </div>
+          <div class="stext">
+            <h2>Aljhon De Villa</h2>
+            <p>Pool Maintenance</p>
+          </div>
+        </div>
+        <div class="box flex hidden">
+          <div class="img">
+            <img src="mponing.jpg" alt="">
+          </div>
+          <div class="stext">
+            <h2>Lino Ilagan</h2>
+            <p>Gardener</p>
+          </div>
+        </div>
+        <!-- More hidden staff members can be added here -->
+        <button id="seeMoreBtn" class="primary-btn">SEE MORE</button>
+        <button id="showLessBtn" class="primary-btn hidden">SHOW LESS</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <footer>
+    <div class="container grid">
+      <div class="box">
+        <img src="logo" alt="">
+        <p>At Malibiran Farm and Resort, we believe in providing exceptional service and ensuring that your experience with us is unforgettable. Whether you have questions, want to make a reservation, or simply need assistance, our dedicated team is here to assist you every step of the wayAt Malibiran Farm and Resort, we believe in providing exceptional service and ensuring that your experience with us is unforgettable. Whether you have questions, want to make a reservation, or simply need assistance, our dedicated team is here to assist you every step of the way.</p>
+
+        <div class="icon">
+          <i class="fa fa-facebook-f"></i>
+          <i class="fa fa-instagram"></i>
+          <i class="fa fa-youtube"></i>
+        </div>
+      </div>
+      
+
+      <div class="box">
+        <h2>Links</h2>
+        <ul>
+          <li>History</li>
+          <li>About Us</li>
+          <li>Contact Us</li>
+          <li>Gallery</li>
+          <li>Bookings</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h2>Contact Us</h2>
+        <p>Stay connected with us on social media for the latest updates, promotions, and exclusive offers.
+        </p>
+        <i class="fa fa-location-dot"></i>
+        <label>San Isidro, San Luis, Batangas 4210. </label> <br>
+        <i class="fa fa-phone"></i>
+        <label>+639178871218</label> <br>
+        <i class="fa fa-envelope"></i>
+        <label>malibiran@gmail.com</label> <br>
+      </div>
+    </div>
+  </footer>
+
+
+  <script src="https://kit.fontawesome.com/032d11eac3.js" crossorigin="anonymous"></script>
+</body>
+
+</html>

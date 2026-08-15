@@ -1,0 +1,182 @@
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --background-color: #f8f9fa;
+    --text-color: #343a40;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --transition-time: 0.3s;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color var(--transition-time), color var(--transition-time);
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 4px 8px var(--shadow-color);
+    transition: box-shadow var(--transition-time);
+}
+
+.card:hover {
+    box-shadow: 0 8px 16px var(--shadow-color);
+}
+
+.tabs .tab-link {
+    font-weight: bold;
+    transition: color var(--transition-time), background-color var(--transition-time);
+    border-radius: 5px;
+    padding: 10px 20px;
+}
+
+.tabs .tab-link:hover, .tabs .tab-link.active {
+    color: #fff;
+    background-color: var(--primary-color);
+}
+
+.tab-content {
+    display: none;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px var(--shadow-color);
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.tab-content h2 {
+    margin-top: 0;
+    font-size: 1.75rem;
+    color: var(--primary-color);
+}
+
+.form-group label {
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+.form-control {
+    border-radius: 5px;
+    box-shadow: 0 1px 3px var(--shadow-color);
+}
+
+.btn {
+    border-radius: 5px;
+    transition: background-color var(--transition-time), box-shadow var(--transition-time);
+}
+
+.btn:hover {
+    box-shadow: 0 4px 8px var(--shadow-color);
+}
+
+#calendar {
+    margin-top: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px var(--shadow-color);
+    padding: 20px;
+    background-color: #ffffff;
+}
+
+.fc-toolbar h2 {
+    font-size: 1.75rem;
+    color: var(--primary-color);
+}
+
+.fc-event {
+    border: none;
+    border-radius: 5px;
+    transition: transform var(--transition-time);
+}
+
+.fc-event:hover {
+    transform: scale(1.05);
+}
+
+.modal-content {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px var(--shadow-color);
+}
+
+.modal-header {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border-bottom: none;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+#eventDetails {
+    color: var(--text-color);
+    font-size: 1.1rem;
+}
+
+/*--------footer---------*/
+footer {
+    background: #533104;
+    color: #b6b7b9;
+    padding: 3% 0; 
+    text-align: center;
+  }
+  
+  footer .grid {
+    grid-template-columns: 5fr 3fr 4fr; 
+  }
+  
+  footer p {
+    color: #b6b7b9;
+    font-size: 10px;
+    line-height: 15px;
+    margin: 5px 0; /* Adjusted margin */
+  }
+  
+  footer .icon i {
+    margin: 10px 20px 10px 0; /* Adjusted margin */
+    color: #b6b7b9;
+  }
+  
+  footer h2 {
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  
+  footer li {
+    margin-bottom: 10px; /* Adjusted margin */
+  }
+  
+  footer i {
+    color: #7fc142;
+    margin: 10px 0; /* Adjusted margin */
+    margin-right: 20px;
+  }
+  
+  footer label {
+    margin: 10px 0; /* Adjusted margin */
+  }
+  
+  /* Optional: Styles for the legal section */
+  .legal {
+    padding: 10px 0;
+    background: #282834;
+    color: #b6b7b9;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  /*--------footer---------*/
+  
+  
+  
+  
+  

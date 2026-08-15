@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TMFAR</title>
+  <link rel="stylesheet" href="sss.css">
+</head>
+<body>
+
+
+ <div class="box">
+  <div class="form-box">
+    <div class="buton">
+      <div id="ntb"></div>
+      <button type="button" class="t-btn active" onclick="showLogin()">Log In</button>
+      <button type="button" class="t-btn" onclick="showSignup()">Sign Up</button>
+    </div>
+    <div class="s-icons">
+      <img src="fb.png">
+      <img src="google.jpg">
+      <img src="gi.jpg">
+    </div>
+    <form id="login" class="i-group">
+      <input type="text" class="input-field" placeholder="User Name" required>
+      <input type="password" class="input-field" placeholder="Enter Password" required>
+      <label><input type="checkbox" class="check-box"> Remember Me</label>
+      <button type="submit" class="submit-btn">Log in</button>
+    </form>
+    <form id="signup" class="i-group">
+      <input type="text" class="input-field" placeholder="User Name" required>
+      <input type="email" class="input-field" placeholder="Email" required>
+      <input type="password" class="input-field" placeholder="Enter Password" required>
+      <label><input type="checkbox" class="check-box"> I agree to the Terms & Policy</label>
+      <button type="submit" class="submit-btn">Sign Up</button>
+    </form>
+  </div>
+ </div>
+ <script>
+var x = document.getElementById("login");
+var y = document.getElementById("signup");
+var z = document.getElementById("ntb");
+var loginBtn = document.querySelectorAll(".t-btn")[0];
+var signupBtn = document.querySelectorAll(".t-btn")[1];
+
+function showLogin() {
+  x.style.left = "50px";
+  y.style.left = "450px";
+  z.style.left = "0";
+  loginBtn.classList.add("active");
+  signupBtn.classList.remove("active");
+}
+
+function showSignup() {
+  x.style.left = "-400px";
+  y.style.left = "50px";
+  z.style.left = "110px";
+  signupBtn.classList.add("active");
+  loginBtn.classList.remove("active");
+}
+
+document.getElementById("login").addEventListener("submit", function(event) {
+  event.preventDefault();
+  window.location.href = "book.html";
+});
+ </script>
+
+</body>
+
+</html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TMFAR - Book Room</title>
+  <link rel="stylesheet" href="booking.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.css"
+    integrity="sha512-UTNP5BXLIptsaj5WdKFrkFov94lDx+eBvbKyoe1YAfjeRPC+gT5kyZ10kOHCfNZqEui1sxmqvodNUx3KbuYI/A=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css"
+    integrity="sha512-sMXtMNL1zRzolHYKEujM2AqCLUR9F2C4/05cdbxjjLSRvMQIciEPCQZo++nk7go3BtSuK9kfa/s+a4f4i5pLkw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/5.10.1/main.min.css" rel="stylesheet">
+
+  <script src="https://code.jquery.com/jquery-1.12.4.min.js"
+    integrity="sha256-ZosEbRLbNQzLpnKIkEdrPv7lOy9C27hHQ+Xp8a4MxAQ=" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <img src="logo.png" alt="Logo">
+    <nav>
+      <ul class="navlinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="book-room">
+  <div class="container">
+    <div class="heading">
+      <h1>Book Your Stay</h1>
+      <h2>Choose Your Room</h2>
+      <p>Explore our selection of luxurious rooms and book your stay today.</p>
+    </div>
+
+    <div class="content">
+      <div class="owl-carousel owl-carousel1 owl-theme">
+        <!-- Room Item 1 -->
+        <div class="items">
+          <div class="image">
+            <img src="family.jpg" alt="Family Room">
+          </div>
+          <div class="text">
+            <h2>Family Room</h2>
+            <div class="rate">
+              <span class="fa fa-star checked"></span>
+              <span class="fa fa-star checked"></span>
+              <span class="fa fa-star checked"></span>
+              <span class="fa fa-star checked"></span>
+              <span class="fa fa-star checked"></span>
+            </div>
+            <div class="button">
+              <button class="primary-btn" onclick="openBookingForm('Family Room')" data-room-type="Family Room">BOOK NOW</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Room Item 2 -->
+        <div class="items">
+          <div class="image">
+            <img src="kopol.jpg" alt="Couple Room">
+          </div>
+          <div class="text">
+            <h2>Couple Room</h2>
+            <div class="rate">
+              <span class="fa fa-star checked"></span>
+              <span class="fa fa-star checked"></span>
+              <span class="fa fa-star checked"></span>
+              <span class="fa fa-star checked"></span>
+              <span class="fa fa-star"></span> <!-- Example: 4 stars -->
+            </div>
+            <div class="button">
+              <button class="primary-btn" onclick="openBookingForm('Couple Room')" data-room-type="Couple Room">BOOK NOW</button>
+            </div>
+          </div>
+        </div>
+
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="booking-form" id="bookingFormSection">
+  <div class="container">
+    <h2>Book Your Room</h2>
+    <form id="bookingForm" action="#" method="POST">
+      <div class="form-group">
+        <label for="RoomType">Room Type:</label>
+        <select id="RoomType" name="RoomType" onchange="calculateTotalCostAndAvailability()">
+          <!-- Couple Villas -->
+          <optgroup label="Couple Villas">
+            <option value="Acacia - 5999">Acacia (PHP 5999)</option>
+            <option value="Gmelina - 5999">Gmelina (PHP 5999)</option>
+          </optgroup>
+      
+          <!-- Family Villas -->
+          <optgroup label="Family Villas">
+            <option value="Narra - 15999">Narra (PHP 15999)</option>
+            <option value="Molave - 15999">Molave (PHP 15999)</option>
+          </optgroup>
+      
+          <!-- Group Villas -->
+          <optgroup label="Group Villas">
+            <option value="Group Villa - 9999">Group Villa (PHP 9999)</option>
+          </optgroup>
+      
+          <!-- Pavilion -->
+          <optgroup label="Pavilion">
+            <option value="Teambuilding - 45000">Teambuilding (PHP 45000)</option>
+            <option value="Birthdays - 45000">Birthdays (PHP 45000)</option>
+            <option value="Reunion - 45000">Reunion (PHP 45000)</option>
+            <option value="Wedding - 45000">Wedding (PHP 45000)</option>
+            <option value="Proposal - 45000">Proposal (PHP 45000)</option>
+          </optgroup>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="checkIn">Check-in Date:</label>
+        <input type="date" id="checkIn" name="checkIn" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="checkout">Check-out Date:</label>
+        <input type="date" id="checkout" name="checkout" required>
+    </div>
+    
+    <script>
+        // Function to set today's date as minimum for both fields
+        function setMinDates() {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0'); // Months are zero-based
+            const dd = String(today.getDate()).padStart(2, '0');
+            const minDate = `${yyyy}-${mm}-${dd}`;
+    
+            // Set min attribute for both check-in and check-out fields
+            document.getElementById('checkIn').setAttribute('min', minDate);
+            document.getElementById('checkout').setAttribute('min', minDate); // Set checkout to today initially
+        }
+    
+        // Update minimum checkout date based on selected check-in date
+        document.getElementById('checkIn').addEventListener('change', function () {
+            const checkInDate = new Date(this.value);
+            
+            // Check if a valid date is selected
+            if (!isNaN(checkInDate.getTime())) {
+                checkInDate.setDate(checkInDate.getDate() + 1); // Set minimum to the next day
+                
+                // Format date to YYYY-MM-DD for the input
+                const minCheckoutDate = checkInDate.toISOString().split('T')[0];
+                document.getElementById('checkout').setAttribute('min', minCheckoutDate);
+                document.getElementById('checkout').value = ''; // Clear checkout date if previously set
+            }
+        });
+    
+        // Call the function to set minimum dates when the page loads
+        window.onload = setMinDates;
+    </script>
+    
+      
+
+      <div class="form-group">
+        <label for="totalCost">Total Cost:</label>
+        <input type="text" id="totalCost" readonly>
+      </div>
+
+      <div class="form-group">
+        <label for="guests">Number of Guests:</label>
+        <input type="number" id="guests" name="guests" required>
+      </div>
+
+      <div class="form-group">
+        <label for="fullName">Full Name:</label>
+        <input type="text" id="fullName" name="fullName" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" name="phone" required>
+      </div>
+      
+      <button type="submit" class="primary-btn">Submit Booking</button>
+    </form>
+    <form action="admin.html">
+     <br> <button type="submit" class="primary-btn">View</button></form></br>
+    </form>
+  </div>
+</section>
+
+
+  <script>
+  function openBookingForm(roomType) {
+    // Display the booking form
+    document.getElementById('bookingFormSection').style.display = 'block';
+    // Set the selected room type
+    document.getElementById('RoomType').value = roomType;
+    // Scroll to the booking form
+    document.getElementById('bookingFormSection').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function calculateTotalCostAndAvailability() {
+    const roomType = document.getElementById('RoomType').value;
+    const checkIn = document.getElementById('checkIn').value;
+    const checkOut = document.getElementById('checkout').value;
+
+    if (roomType && checkIn && checkOut) {
+      // Calculate the number of nights
+      const checkInDate = new Date(checkIn);
+      const checkOutDate = new Date(checkOut);
+      const diffTime = Math.abs(checkOutDate - checkInDate);
+      const numberOfNights = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+      // Extract the price from the selected room type
+      const price = parseInt(roomType.split('-')[1].trim()); // Get price from value (e.g., "5999" from "Acacia - 5999")
+
+      // Calculate the total cost
+      const totalCost = numberOfNights * price;
+      document.getElementById('totalCost').value = `PHP ${totalCost}`;
+    } else {
+      document.getElementById('totalCost').value = 'PHP 0'; // Default to 0 if incomplete
+    }
+  }
+
+  // Automatically calculate total cost when room type, check-in, or check-out changes
+  document.getElementById('RoomType').addEventListener('change', calculateTotalCostAndAvailability);
+  document.getElementById('checkIn').addEventListener('change', calculateTotalCostAndAvailability);
+  document.getElementById('checkout').addEventListener('change', calculateTotalCostAndAvailability);
+
+  document.getElementById('bookingForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const bookingData = {
+      roomType: document.getElementById('RoomType').value,
+      checkIn: document.getElementById('checkIn').value,
+      checkOut: document.getElementById('checkout').value,
+      totalCost: document.getElementById('totalCost').value,
+      guests: document.getElementById('guests').value,
+      fullName: document.getElementById('fullName').value,
+      email: document.getElementById('email').value,
+      phone: document.getElementById('phone').value,
+    };
+
+    
+    localStorage.setItem('bookingData', JSON.stringify(bookingData));
+
+    // Save and open printable receipt
+    openReceiptWindow(bookingData);
+  });
+</script>
+
+<script>
+  // Escape HTML to avoid injection in receipt
+  function escapeHtml(unsafe) {
+    if (!unsafe) return '';
+    return String(unsafe)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function generateReceiptHTML(data) {
+    const now = new Date();
+    const dateStr = now.toLocaleString();
+    return `<!doctype html>
+    <html>
+      <head>
+        <meta charset="utf-8">
+        <title>Booking Receipt</title>
+        <style>
+          body{font-family:Arial,Helvetica,sans-serif;color:#222;padding:20px}
+          .receipt{max-width:720px;margin:0 auto;border:1px solid #e0e0e0;padding:20px;border-radius:6px}
+          h1{text-align:center;margin-bottom:8px}
+          .meta{font-size:0.9rem;color:#666;text-align:center;margin-bottom:20px}
+          table{width:100%;border-collapse:collapse}
+          td{padding:8px 6px;border-bottom:1px solid #f2f2f2}
+          td.label{width:40%;color:#555}
+          .total{font-weight:700}
+          .actions{margin-top:18px;text-align:center}
+          .print-btn{display:inline-block;padding:10px 18px;background:#007BFF;color:#fff;border-radius:4px;text-decoration:none}
+        </style>
+      </head>
+      <body>
+        <div class="receipt">
+          <h1>Booking Receipt</h1>
+          <div class="meta">Issued: ${escapeHtml(dateStr)}</div>
+          <table>
+            <tr><td class="label">Full Name</td><td>${escapeHtml(data.fullName)}</td></tr>
+            <tr><td class="label">Email</td><td>${escapeHtml(data.email)}</td></tr>
+            <tr><td class="label">Phone</td><td>${escapeHtml(data.phone)}</td></tr>
+            <tr><td class="label">Room Type</td><td>${escapeHtml(data.roomType)}</td></tr>
+            <tr><td class="label">Check-in</td><td>${escapeHtml(data.checkIn)}</td></tr>
+            <tr><td class="label">Check-out</td><td>${escapeHtml(data.checkOut)}</td></tr>
+            <tr><td class="label">Nights / Guests</td><td>${escapeHtml(data.guests)} guest(s)</td></tr>
+            <tr><td class="label total">Total Cost</td><td class="total">${escapeHtml(data.totalCost)}</td></tr>
+          </table>
+          <div class="actions">
+            <a class="home-btn" href="#" onclick="(function(){try{if(window.opener){window.opener.location.href='index.html';}else{window.location.href='index.html';}}catch(e){window.location.href='index.html';} finally{window.close();}})();return false;" style="margin-right:10px;padding:10px 18px;background:#5a3b00;color:#fff;border-radius:4px;text-decoration:none;">Home</a>
+            <a class="print-btn" href="#" onclick="window.print();return false;" style="padding:10px 18px;background:#007BFF;color:#fff;border-radius:4px;text-decoration:none;">Print</a>
+          </div>
+        </div>
+      </body>
+    </html>`;
+  }
+
+  function openReceiptWindow(data) {
+    const receiptHtml = generateReceiptHTML(data);
+    // Try to open in a new window/tab. If blocked, show receipt in current window.
+    const w = window.open('', '_blank');
+    if (!w) {
+      // Popup blocked — replace current document with receipt so user can print or go Home.
+      document.open();
+      document.write(receiptHtml);
+      document.close();
+      window.scrollTo(0,0);
+      return;
+    }
+    w.document.open();
+    w.document.write(receiptHtml);
+    w.document.close();
+    w.focus();
+  }
+</script>
+
+
+
+
+
+<footer>
+  <div class="container grid" id="contact">
+    <!-- Contact Info Section -->
+    <div class="box">
+      <!-- Ensure the logo path is correct -->
+      <img src="logo.png" alt="Malibiran Farm and Resort Logo">
+      <p>At Malibiran Farm and Resort, we believe in providing exceptional service and ensuring that your experience
+        with us is unforgettable. Whether you have questions, want to make a reservation, or simply need assistance,
+        our dedicated team is here to assist you every step of the way.</p>
+
+      <div class="icon">
+        <!-- Social Media Icons -->
+        <a href="https://facebook.com" target="_blank"><i class="fa fa-facebook-f"></i></a>
+        <a href="https://instagram.com" target="_blank"><i class="fa fa-instagram"></i></a>
+        <a href="https://youtube.com" target="_blank"><i class="fa fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <!-- Quick Links Section -->
+    <div class="box">
+      <h2>Links</h2>
+      <ul>
+        <li><a href="#history">History</a></li>
+        <li><a href="#about-us">About Us</a></li>
+        <li><a href="#contact-us">Contact Us</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#bookings">Bookings</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact Details Section -->
+    <div class="box">
+      <h2>Contact Us</h2>
+      <p>Stay connected with us on social media for the latest updates, promotions, and exclusive offers.</p>
+      <i class="fa fa-location-dot"></i>
+      <label>San Isidro, San Luis, Batangas 4210.</label><br>
+      <i class="fa fa-phone"></i>
+      <label>+639178871218</label><br>
+      <i class="fa fa-envelope"></i>
+      <label>malibiran@gmail.com</label><br><br>
+    </div>
+  </div>
+</footer>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"
+  integrity="sha512-bPs7Ae6pVvhOSiIcyUClR7/q2OAsRiovw4vAkX+zJbw3ShAeeqezq50RIIcIURq7Oa20rW2n2q+fyXBNcU9lrw=="
+  crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+  $('.owl-carousel1').owlCarousel({
+    loop: true,
+    margin: 40,
+    nav: true,
+    dots: false,
+    navText: ["<i class='fa fa-chevron-left'></i>", "<i class='fa fa-chevron-right'></i>"],
+    responsive: {
+      0: {
+        items: 1
+      },
+      768: {
+        items: 2,
+        margin: 10,
+      },
+      1000: {
+        items: 3
+      }
+    }
+  });
+
+  
+</script>
+
+  
+<script src="https://kit.fontawesome.com/032d11eac3.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/5.10.1/main.min.js"></script>
+    
+</body>
+</html

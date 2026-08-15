@@ -1,0 +1,466 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800;900&display=swap");
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+h1, h2 {
+  font-family: sans-serif;
+  font-weight: 400;
+}
+
+
+a {
+  text-decoration: none;
+}
+
+li {
+  list-style: none;
+}
+
+.flex {
+  display: flex;
+}
+
+.flex_space {
+  display: flex;
+  justify-content: space-between;
+}
+
+button {
+  padding: 20px 40px;
+  background: none;
+  border: 1px solid brown;
+  border-radius: 50%;
+  color: #492b02;
+  margin-top: 10px;
+}
+
+.primary-btn {
+  padding: 15px 40px;
+  background: #492b02;
+  font-weight: bold;
+  color: white;
+  border: none; 
+  border-radius: 8px; 
+  display: inline-block;
+}
+
+
+.secondary-btn {
+  padding: 15px 40px;
+  background: none;
+  border: 2px solid #492b02;
+  font-weight: bold;
+  color: white;
+}
+
+.container {
+  max-width: 85%;
+  margin: auto;
+}
+
+header {
+  background-color: rgba(255, 255, 255, 0.9); /* Transparent white background */
+  height: 13vh;
+  line-height: 10vh;
+  padding: 0 20px;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1000; /* Ensures the header stays above other content */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Optional: adds a subtle shadow */
+}
+
+header img {
+  margin: 20px;
+  width: 120px; 
+height: auto; 
+}
+
+header ul {
+  display: inline-block;
+}
+
+header ul li {
+  display: inline-block;
+  text-transform: uppercase;
+}
+
+header ul li a {
+  color: #000;
+  margin: 0 10px;
+  transition: 0.5s;
+}
+
+header ul li a:hover {
+  color: #f5bd07;
+}
+
+header i {
+  margin: 0 20px;
+}
+
+header button {
+  padding: 13px 40px;
+
+}
+
+header button:hover {
+  background-color: #e0a800;
+}
+
+header .navlinks span {
+  display: none;
+}
+
+@media only screen and (max-width: 768px) {
+  header.content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  header ul {
+    position: absolute;
+    top: 100px;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #009f7f;
+    overflow: hidden;
+    transition: height 0.5s;
+    text-align: center;
+    z-index: 9;
+  }
+
+  header ul li {
+    display: block;
+   
+  }
+
+  header ul li a {
+    color: white;
+    
+  }
+
+  header i {
+    color: rgb(247, 201, 116);
+  }
+
+  header .navlinks span {
+    color: black;
+    display: block;
+    cursor: pointer;
+    line-height: 10vh;
+    font-size: 25px;
+  }
+
+  header .navlinks.active ul {
+    height: 100vh;
+  }
+}
+
+/*--------home---------*/
+.home {
+  height: 100vh;
+  color: #fff;
+}
+
+.home img {
+  width: 100%;
+  height: 100vh;
+}
+
+.home .image_item {
+  position: absolute;
+  top: 20%;
+  right: 5%;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.home .image_item img {
+  width: 140px;
+  height: 94px;
+  margin: 10px;
+  transition: 0.8s;
+}
+
+.home .text {
+  position: absolute;
+  top: 35%;
+  left: 5%;
+}
+
+.home .text h1 {
+  font-size: 60px;
+  font-family: serif;
+  font-weight: 400;
+}
+
+.home p {
+  margin: 20px 0;
+}
+
+.home button {
+  margin-right: 20px;
+}
+
+.owl-nav .owl-prev,
+.owl-nav .owl-next {
+  position: absolute;
+  top: 40%;
+  height: 50px;
+  width: 50px;
+  background: rgba(0, 0, 0, 0.5) !important;
+  color: #fff;
+}
+
+.owl-nav .owl-prev {
+  left: 0;
+}
+
+.owl-nav .owl-next {
+  right: 0;
+}
+
+/*--------home---------*/
+
+
+/*--------about---------*/
+/* Improved styles for .left and .right */
+.left, .right {
+    width: 50%;
+    padding: 20px;
+    box-sizing: border-box; /* Ensures padding is included in width */
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+  
+  .right img {
+    width: 100%;
+    display: block;
+    border-radius: 8px; /* Rounded corners for images */
+  }
+  
+  /* Hover effect on .left and .right */
+  .left:hover, .right:hover {
+    transform: translateY(-10px); /* Slightly lift on hover */
+    opacity: 0.9; /* Reduce opacity on hover */
+  }
+  
+  /* General styles */
+  .top {
+    margin-top: 80px;
+  }
+  
+  .mtop {
+    margin-top: 40px;
+  }
+  
+  .heading h1 {
+    font-size: 80px; /* Adjusted font size */
+    font-weight: 700; /* Increased font weight */
+    opacity: 0.1;
+    font-family: serif;
+    position: absolute;
+    top: -20px;
+  }
+  
+  .heading h2 {
+    margin: 20px 0; /* Reduced margin */
+    font-size: 36px; /* Adjusted font size */
+    font-family: serif;
+    font-weight: 400;
+  }
+  
+  /* Improved styles for .left and .right */
+.left, .right {
+    width: 50%;
+    padding: 20px;
+    box-sizing: border-box; /* Ensures padding is included in width */
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    background-color: #f9f9f9; /* Light background color */
+    border: 1px solid #ccc; /* Light border */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle box shadow */
+  }
+  
+  .right img {
+    width: 100%;
+    display: block;
+    border-radius: 8px; /* Rounded corners for images */
+  }
+  
+  /* Hover effect on .left and .right */
+  .left:hover, .right:hover {
+    transform: translateY(-10px); /* Slightly lift on hover */
+    opacity: 0.9; /* Reduce opacity on hover */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Shadow on hover */
+  }
+  
+  /* General styles */
+  .top {
+    margin-top: 80px;
+  }
+  
+  .mtop {
+    margin-top: 40px;
+  }
+  
+  .heading h1 {
+    font-size: 80px; /* Adjusted font size */
+    font-weight: 700; /* Increased font weight */
+    opacity: 0.1;
+    font-family: 'Times New Roman', serif; /* Serif font for historical feel */
+    position: absolute;
+    top: -20px;
+  }
+  
+  .heading h2 {
+    margin: 20px 0; /* Reduced margin */
+    font-size: 36px; /* Adjusted font size */
+    font-family: 'Times New Roman', serif; /* Serif font for historical feel */
+    font-weight: 400;
+  }
+  
+  /* Specific heading adjustment for .about */
+  .about .heading h1 {
+    top: 50px;
+  }
+  
+  .about {
+    position: relative;
+  }
+  
+  .about .left {
+    margin-top: 20px; /* Reduced top margin */
+  }
+  
+  .about p {
+    font-size: 18px; /* Increased font size for readability */
+    line-height: 1.8; /* Improved line height */
+    font-family: 'Times New Roman', serif; /* Serif font for historical feel */
+  }
+  
+  .about button {
+    margin: 20px 0; /* Reduced margin */
+    background-color: #533104;
+    color: white;
+    border: none;
+    padding: 12px 24px; /* Increased padding */
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 20px; /* Increased font size */
+    cursor: pointer;
+    border-radius: 4px; /* Added border radius for buttons */
+    transition: background-color 0.3s ease; /* Smooth background transition */
+    font-family: 'Times New Roman', serif; /* Serif font for historical feel */
+  }
+  
+  .about button:hover {
+    background-color: #3c260c; /* Darker shade of green */
+  }
+  
+  /* Media query for responsiveness */
+  @media (max-width: 768px) {
+    .left, .right {
+      width: 100%; /* Full width on smaller screens */
+    }
+  }
+  
+  
+
+
+
+/*--------footer---------*/
+footer {
+    background: #533104;
+    color: #b6b7b9;
+    padding: 3% 0; 
+    text-align: center;
+  }
+  
+  footer .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Responsive grid */
+    gap: 20px; /* Adjust gap as needed */
+    max-width: 1200px; /* Optional: Set max-width for better readability on larger screens */
+    margin: 0 auto; /* Center align grid */
+  }
+  
+  footer p {
+    font-size: 14px; /* Adjusted font size */
+    line-height: 1.6; /* Adjusted line height */
+  }
+  
+  footer .icon i {
+    color: #b6b7b9;
+    font-size: 24px; /* Adjusted icon size */
+    transition: color 0.3s ease; /* Smooth transition for color change */
+  }
+  
+  footer .icon i:hover {
+    color: #ffffff; /* Change color on hover */
+  }
+  
+  footer h2 {
+    color: #fff;
+    margin-bottom: 20px; /* Increased margin */
+  }
+  
+  footer li {
+    margin-bottom: 8px; /* Adjusted margin */
+    cursor: pointer; /* Add pointer cursor for links */
+    transition: color 0.3s ease; /* Smooth transition for color change */
+  }
+  
+  footer li:hover {
+    color: #7fc142; /* Change color on hover */
+  }
+  
+  footer i {
+    color: #7fc142;
+    margin-right: 10px; /* Adjusted margin */
+  }
+  
+  footer label {
+    display: block;
+    margin-bottom: 5px; /* Adjusted margin */
+  }
+  
+  /* Optional: Styles for the legal section */
+  .legal {
+    padding: 10px 0;
+    background: #282834;
+    color: #b6b7b9;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  /* Animation */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .box {
+    animation: fadeIn 0.5s ease-out; /* Apply fade-in animation */
+  }
+  
+  /*--------footer---------*/
+  
+  
